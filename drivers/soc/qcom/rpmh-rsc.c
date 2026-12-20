@@ -1587,10 +1587,8 @@ static int rpmh_probe_channel_tcs_config(struct device_node *np,
 	u32 tcs_mask;
 
 	n = of_property_count_u32_elems(np, "qcom,tcs-config");
-	if (n != 2 * TCS_TYPE_NR) {
-		dev_err(drv->dev, "tcs-config len %d != %d\n", n, 2 * TCS_TYPE_NR);
+	if (n != 2 * TCS_TYPE_NR)
 		return -EINVAL;
-	}
 
 	for (i = 0; i < TCS_TYPE_NR; i++) {
 		ret = of_property_read_u32_index(np, "qcom,tcs-config",
@@ -1621,10 +1619,8 @@ static int rpmh_probe_channel_tcs_config(struct device_node *np,
 			continue;
 
 		if (st + tcs->num_tcs > max_tcs ||
-		    st + tcs->num_tcs >= BITS_PER_BYTE * sizeof(tcs->mask)) {
-			dev_err(drv->dev, "tcs overflow st=%u num=%u max=%u\n", st, tcs->num_tcs, max_tcs);
+		    st + tcs->num_tcs >= BITS_PER_BYTE * sizeof(tcs->mask))
 			return -EINVAL;
-		}
 
 		tcs->mask = ((1 << tcs->num_tcs) - 1) << (st + drv->num_tcs);
 		tcs->offset = st + drv->num_tcs;
@@ -1816,10 +1812,8 @@ static int rpmh_rsc_probe(struct platform_device *pdev)
 			drv[i].regs = rpmh_rsc_reg_offset_ver_2_7;
 
 		ret = rpmh_probe_tcs_config(&drv[i]);
-		if (ret) {
-			dev_err(&pdev->dev, "rpmh_probe_tcs_config drv %d failed: %d (ver=%u.%u)\n", i, ret, major_ver, minor_ver);
+		if (ret)
 			return ret;
-		}
 
 		dev_set_drvdata(drv_dev, &drv[i]);
 		drv[i].initialized = true;
@@ -1844,10 +1838,8 @@ static int rpmh_rsc_probe(struct platform_device *pdev)
 
 		if (of_find_property(dn, "power-domains", NULL) && pdev->dev.pm_domain) {
 			ret = rpmh_rsc_pd_attach(&drv[i], &pdev->dev);
-			if (ret) {
-				dev_err(&pdev->dev, "rpmh_rsc_pd_attach failed: %d\n", ret);
+			if (ret)
 				return ret;
-			}
 		} else if (!solver_config &&
 			   !of_find_property(dn, "qcom,hw-channel", NULL)) {
 			drv[i].rsc_pm.notifier_call = rpmh_rsc_cpu_pm_callback;
@@ -1888,10 +1880,8 @@ static int rpmh_rsc_probe(struct platform_device *pdev)
 		ret = devm_request_irq(&pdev->dev, irq, tcs_tx_done,
 				       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND,
 				       drv[i].name, &drv[i]);
-		if (ret) {
-			dev_err(&pdev->dev, "devm_request_irq %d failed: %d\n", irq, ret);
+		if (ret)
 			return ret;
-		}
 
 #if IS_ENABLED(CONFIG_IPC_LOGGING)
 		drv[i].ipc_log_ctx = ipc_log_context_create(
@@ -1903,10 +1893,8 @@ static int rpmh_rsc_probe(struct platform_device *pdev)
 			__rsc_drv[__rsc_count++] = &drv[i];
 
 		ret = devm_of_platform_populate(drv[i].dev);
-		if (ret) {
-			dev_err(&pdev->dev, "of_platform_populate drv %d failed: %d\n", i, ret);
+		if (ret)
 			return ret;
-		}
 	}
 
 	INIT_LIST_HEAD(&rsc_top->list);
