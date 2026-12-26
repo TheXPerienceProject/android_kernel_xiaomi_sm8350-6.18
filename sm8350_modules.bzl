@@ -3,7 +3,6 @@
 
 SM8350_MODULE_OUTS = [
     "arch/arm64/geniezone/gzvm.ko",
-    "drivers/android/binder/rust_binder.ko",
     "drivers/android/tests/binder_alloc_kunit.ko",
     "drivers/base/regmap/qti-regmap-debugfs.ko",
     "drivers/base/regmap/regmap-kunit.ko",
