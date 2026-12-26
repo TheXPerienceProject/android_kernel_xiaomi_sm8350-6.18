@@ -3717,4 +3717,52 @@ pkg_zip(
 
 exports_files([
     "Makefile",
+    "build.config.sm8350",
 ])
+
+kernel_build(
+    name = "sm8350",
+    srcs = glob(
+        ["**"],
+        exclude = [
+            "**/.*",
+            "**/.*/**",
+            "BUILD.bazel",
+            "**/BUILD.bazel",
+            "**/*.bzl",
+            "out/**",
+        ],
+    ),
+    outs = [
+        "Image",
+        "Image.gz",
+        "Image.lz4",
+        "modules.builtin",
+        "modules.builtin.modinfo",
+    ],
+    build_config = "build.config.sm8350",
+    collect_unstripped_modules = True,
+    dtstree = "//vendor/xiaomi/sm8350-devicetrees:msm_dt",
+    make_goals = [
+        "Image",
+        "Image.gz",
+        "Image.lz4",
+        "modules",
+        "dtbs",
+    ],
+    module_outs = [],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "lahaina_perf",
+    actual = ":sm8350",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "lahaina_consolidate",
+    actual = ":sm8350",
+    visibility = ["//visibility:public"],
+)
+
