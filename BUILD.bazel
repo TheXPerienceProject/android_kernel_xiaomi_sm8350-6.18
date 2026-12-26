@@ -3775,3 +3775,12 @@ alias(
     visibility = ["//visibility:public"],
 )
 
+ddk_headers(
+    name = "sched_internal_headers",
+    hdrs = glob(["kernel/sched/*.h"]) + [
+        "kernel/workqueue_internal.h",
+    ],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
