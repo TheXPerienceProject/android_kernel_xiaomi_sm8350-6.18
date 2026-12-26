@@ -3715,6 +3715,8 @@ pkg_zip(
     visibility = ["//visibility:public"],
 )
 
+load(":sm8350_modules.bzl", "SM8350_MODULE_OUTS")
+
 exports_files([
     "Makefile",
     "build.config.sm8350",
@@ -3741,6 +3743,12 @@ kernel_build(
         "modules.builtin.modinfo",
     ],
     build_config = "build.config.sm8350",
+    check_defconfig = "disabled",
+    defconfig = "arch/arm64/configs/gki_defconfig",
+    post_defconfig_fragments = [
+        "arch/arm64/configs/vendor/redwood.config",
+    ],
+    makefile = ":Makefile",
     collect_unstripped_modules = True,
     dtstree = "//vendor/xiaomi/sm8350-devicetrees:msm_dt",
     make_goals = [
@@ -3750,7 +3758,7 @@ kernel_build(
         "modules",
         "dtbs",
     ],
-    module_outs = [],
+    module_outs = SM8350_MODULE_OUTS,
     visibility = ["//visibility:public"],
 )
 

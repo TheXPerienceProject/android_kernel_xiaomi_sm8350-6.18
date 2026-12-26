@@ -1,10 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 # Standalone Kleaf build config for SM8350/SM7325 (yupik / lisa / redwood) on 6.18.
 
-KERNEL_DIR=vendor/xiaomi/sm8350-kernel
 ARCH=arm64
-DEFCONFIG=gki_defconfig
-FRAGMENT_CONFIG=arch/arm64/configs/vendor/redwood.config
 LLVM=1
 LLVM_IAS=1
 STOP_SHIP_TRACEPRINTK=1
