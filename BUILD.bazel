@@ -3739,6 +3739,7 @@ kernel_build(
         "Image",
         "Image.gz",
         "Image.lz4",
+        "System.map",
         "modules.builtin",
         "modules.builtin.modinfo",
     ],
