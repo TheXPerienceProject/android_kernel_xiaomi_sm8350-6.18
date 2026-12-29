@@ -1637,8 +1637,11 @@ static int battery_psy_get_prop(struct power_supply *psy,
 		break;
 #if defined(CONFIG_BQ_FUEL_GAUGE)
 	case POWER_SUPPLY_PROP_TIME_TO_FULL_AVG:
-		/* Xiaomi's fuel gauge counts minutes */
-		pval->intval = min_t(u32, pst->prop[prop_id] * 60, 65535);
+		/* Xiaomi's fuel gauge counts minutes; 0/0xffff means unknown */
+		if (!pst->prop[prop_id] || pst->prop[prop_id] >= 0xffff)
+			pval->intval = -1;
+		else
+			pval->intval = pst->prop[prop_id] * 60;
 		break;
 #else
 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
