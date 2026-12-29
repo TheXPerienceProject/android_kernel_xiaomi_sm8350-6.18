@@ -50,6 +50,7 @@ SM8350_MODULE_OUTS = [
     "drivers/edac/qcom_edac.ko",
     "drivers/extcon/extcon-usb-gpio.ko",
     "drivers/firmware/arm_scmi/qcom_scmi_vendor.ko",
+    "drivers/firmware/arm_scmi/transports/scmi_transport_virtio.ko",
     "drivers/firmware/qcom/qcom-scm.ko",
     "drivers/firmware/qcom/si_core/si_core_module.ko",
     "drivers/gnss/gnss.ko",
@@ -401,4 +402,5 @@ SM8350_MODULE_OUTS = [
     "sound/soc/codecs/snd-soc-hdmi-codec.ko",
     "sound/soc/soc-topology-test.ko",
     "sound/soc/soc-utils-test.ko",
+    "sound/usb/usb-audio-qmi-svc.ko",
 ]
