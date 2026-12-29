@@ -635,8 +635,17 @@ void gdsc_unregister(struct gdsc_desc *desc)
 	size_t num = desc->num;
 	int i;
 
+	/* Remove subdomains */
+	for (i = 0; i < num; i++) {
+		if (!scs[i])
+			continue;
+
+		if (scs[i]->parent)
+			pm_genpd_remove_subdomain(scs[i]->parent, &scs[i]->pd);
+		else if (!IS_ERR_OR_NULL(dev->pm_domain))
+			pm_genpd_remove_subdomain(pd_to_genpd(dev->pm_domain), &scs[i]->pd);
+	}
 	of_genpd_del_provider(dev->of_node);
-	gdsc_pm_subdomain_remove(desc, num);
 
 	for (i = 0; i < num; i++) {
 		if (!scs[i])
