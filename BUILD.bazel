@@ -3752,6 +3752,7 @@ kernel_build(
     makefile = ":Makefile",
     collect_unstripped_modules = True,
     strip_modules = True,
+    clang_autofdo_profile = ":gki/aarch64/afdo/kernel.afdo",
     dtstree = "//vendor/xiaomi/sm8350-devicetrees:msm_dt",
     make_goals = [
         "Image",
